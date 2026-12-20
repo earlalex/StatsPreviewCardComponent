@@ -1,222 +1,73 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover the benefits of data analytics and make better decisions regarding revenue, customer experience, and overall efficiency." />
   <title>Stats Preview Card Component</title>
-  <link rel="icon" type="image/x-icon" href="images/favicon-32x32.png">
-  <style>
-    html,
-    body {
-      height: 100%;
-      min-height: 100vh;
-    }
-
-    body {
-      margin: 0;
-      --border-radius: 10px;
-      --color-purple: hsl(244, 38%, 16%);
-      --color-soft-violet: hsl(277, 64%, 61%);
-      --color-dark-blue: hsl(233, 47%, 7%);
-      --mobile-width: 315px;
-      --desktop-width: 100%;
-    }
-
-    main {
-      background-color: var(--color-dark-blue);
-      display: flex;
-      justify-content: center;
-      width: 100%;
-      padding: 25px;
-      box-sizing: border-box;
-    }
-
-    .card {
-      margin: auto;
-      width: var(--mobile-width);
-      background-color: var(--color-purple);
-      color: white;
-      border-radius: var(--border-radius);
-      text-align: center;
-      font-size: 15px;
-      font-family: Inter, Lexend Deca, sans-serif;
-      font-weight: 400;
-      animation: fadeIn 2s ease-in-out;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
-    }
-
-    .card-header {
-      width: 100%;
-      height: 200px;
-      background-image: url("images/image-header-mobile.jpg");
-      background-repeat: no-repeat;
-      background-size: cover;
-      border-top-left-radius: var(--border-radius);
-      border-top-right-radius: var(--border-radius);
-    }
-
-    .card-header::after {
-      content: "";
-      display: block;
-      width: 100%;
-      height: 100%;
-      background-color: var(--color-soft-violet);
-      border-top-left-radius: var(--border-radius);
-      border-top-right-radius: var(--border-radius);
-      opacity: .6;
-      filter: brightness(10%);
-      filter: contrast(130%);
-    }
-    
-    .card-message,
-    .card-stats {
-      animation: fadeIn 4s;
-      padding: 0px 2rem;
-      font-weight: 200;
-    }
-
-    .card-message {
-      padding-bottom: 1rem;
-    }
-
-    .special-text {
-      color: var(--color-soft-violet);
-    }
-
-    .stat {
-      margin-bottom: 45px;
-    }
-
-    .stat>h2 {
-      margin-bottom: 0;
-    }
-
-    .stat>p {
-      margin-top: 0;
-    }
-
-    .attribution {
-      font-size: 11px;
-      text-align: center;
-    }
-
-    .attribution a {
-      color: var(--color-dark-blue);
-    }
-
-    @media (min-width: 600px) {
-      main {
-        height: 100%;
-      }
-
-      .card {
-        text-align: left;
-        display: flex;
-        flex-direction: row-reverse;
-        align-items: stretch;
-        width: var(--desktop-width);
-        border-radius: 5px;
-        max-width: 800px;
-      }
-
-      .card-header {
-        background-image: url("images/image-header-desktop.jpg");
-        height: auto;
-      }
-
-      .card-header,
-      .card-header::after {
-        border-top-left-radius: 5px;
-        border-top-right-radius: 5px;
-      }
-
-      .card-body {
-        width: 100%;
-        padding-right: 2rem;
-      }
-
-      .card-message {
-        padding: 3rem;
-        padding-bottom: 0px;
-      }
-
-      .card-stats {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 3rem;
-        padding-top: 0px;
-        text-align: center;
-      }
-    }
-
-    @keyframes fadeIn {
-      0% {
-        opacity: 0;
-      }
-
-      100% {
-        opacity: 1;
-      }
-    }
-  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lexend+Deca:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles.css" />
 </head>
-
 <body>
-  <main class="container">
-    <div class="card">
-      <div class="card-header"></div>
-      <div class="card-body""+
-        ->
-        <section class=" card-message">
-        <h1>Get <span class="special-text">insights</span> that help your business grow.</h1>
-        <p>Discover the benefits of data analytics and make better decisions regarding revenue, customer
-          experience, and overall efficiency.</p>
-        </section>
-        <section class="card-stats">
-          <div class="stat">
-            <h2><span class="countToTarget" data-start="0" data-target="10">10</span>K+</h2>
-            <p>Companies</p>
-          </div>
-          <div class="stat">
-            <h2><span class="countToTarget" data-start="0" data-target="314">314</span></h2>
-            <p>Templates</p>
-          </div>
-          <div class="stat">
-            <h2><span class="countToTarget" data-start="0" data-target="12">12</span>M+</h2>
-            <p>Queries</p>
-          </div>
-        </section>
-      </div>
-    </div>
-  </main>
-  <script>
-    function countToTarget(increment, duration) {
-      document.querySelectorAll(`.countToTarget`).forEach(function (el) {
-        const targetValue = el.getAttribute('data-target'),
-          startValue = el.getAttribute('data-start');
-        el.textContent = startValue;
-        let currentValue = el.textContent;
-        if (Number(targetValue) !== NaN &&
-          Number(startValue) !== NaN &&
-          Number(currentValue) !== NaN
-        ) {
-          setCounter = setInterval(function () {
-            currentValue = el.textContent;
-            if (Number(currentValue) < Number(targetValue)) {
-              el.textContent++;
-            } else {
-              clearInterval(setCounter);
-            }
-          }, 100 * duration / Number(targetValue))
-        } else {
-          console.log("Can not count to target. Please check your data-target and data-start attributes and ensure you are using numbers.")
-        }
-      })
-    };
-    document.addEventListener("load", countToTarget(1, 30));
-  </script>
-</body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <main id="main-content" class="page-shell">
+    <article class="stats-card" aria-labelledby="stats-card-heading">
+      <div class="stats-card__media">
+        <picture>
+          <source media="(min-width: 48rem)" srcset="images/image-header-desktop.jpg" />
+          <img
+            class="stats-card__image"
+            src="images/image-header-mobile.jpg"
+            alt="Team collaborating over business analytics in a bright modern workspace"
+            width="654"
+            height="480"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+
+      <div class="stats-card__body">
+        <header class="stats-card__header">
+          <h1 id="stats-card-heading" class="stats-card__title">
+            Get <span class="stats-card__accent">insights</span> that help your business grow.
+          </h1>
+          <p class="stats-card__description">
+            Discover the benefits of data analytics and make better decisions regarding revenue, customer
+            experience, and overall efficiency.
+          </p>
+        </header>
+
+        <dl class="stats-list" data-stats-list aria-label="Key business performance metrics">
+          <div class="stats-list__item" data-stat-id="companies">
+            <dt class="stats-list__label">Companies</dt>
+            <dd class="stats-list__value">
+              <span class="stats-list__number" data-stat-value="companies" data-target="10" data-suffix="K+">10K+</span>
+            </dd>
+          </div>
+
+          <div class="stats-list__item" data-stat-id="templates">
+            <dt class="stats-list__label">Templates</dt>
+            <dd class="stats-list__value">
+              <span class="stats-list__number" data-stat-value="templates" data-target="314" data-suffix="">314</span>
+            </dd>
+          </div>
+
+          <div class="stats-list__item" data-stat-id="queries">
+            <dt class="stats-list__label">Queries</dt>
+            <dd class="stats-list__value">
+              <span class="stats-list__number" data-stat-value="queries" data-target="12" data-suffix="M+">12M+</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
 </html>
